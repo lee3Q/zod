@@ -2049,4 +2049,3 @@ export function _function(params?: {
 }
 
 export { _function as function };
-
