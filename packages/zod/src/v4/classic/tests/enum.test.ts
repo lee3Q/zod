@@ -322,4 +322,3 @@ test("enum with diagonal keys", () => {
 
   expect(schema_02.safeParse("A")).toMatchObject({ success: true });
 });
-
