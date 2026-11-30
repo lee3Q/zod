@@ -3693,6 +3693,8 @@ export interface $ZodEnumInternals<
   /** @deprecated Internal API, use with caution (not deprecated) */
   values: util.PrimitiveSet;
   /** @deprecated Internal API, use with caution (not deprecated) */
+  enumValues: util.Primitive[];
+  /** @deprecated Internal API, use with caution (not deprecated) */
   pattern: RegExp;
   isst: errors.$ZodIssueInvalidValue;
 }
@@ -3707,6 +3709,7 @@ export const $ZodEnum: core.$constructor<$ZodEnum> = /*@__PURE__*/ core.$constru
   const values = util.getEnumValues(def.entries);
   const valuesSet = new Set<util.Primitive>(values);
   inst._zod.values = valuesSet;
+  inst._zod.enumValues = values;
 
   util.defineLazyInternal(inst, "pattern", (zod) => {
     const patternValues = util.getEnumValues(zod.def.entries).filter((k) => util.propertyKeyTypes.has(typeof k));
