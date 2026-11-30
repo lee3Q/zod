@@ -579,6 +579,22 @@ test("z.enum - native", () => {
   expect(z.enum(NumericEnum).options).toEqual([NumericEnum.A, NumericEnum.B]);
 });
 
+test("z.enum options keep duplicate values", () => {
+  enum Color {
+    Red = "red",
+    Rouge = "red",
+    Blue = "blue",
+  }
+
+  expect(z.enum(Color).options).toEqual(["red", "red", "blue"]);
+});
+
+test("z.enum options keep negative zero", () => {
+  const zero = z.enum({ NegativeZero: -0 });
+  expect(Object.is(zero.options[0], -0)).toEqual(true);
+  expect(Object.is(z.parse(zero, -0), -0)).toEqual(true);
+});
+
 test("z.nativeEnum", () => {
   enum NativeEnum {
     A = "A",
@@ -1173,3 +1189,4 @@ test("a path reused across parses isn't prefixed in place", async () => {
     expect(P).toEqual(["k"]);
   }
 });
+
