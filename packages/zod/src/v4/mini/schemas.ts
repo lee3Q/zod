@@ -1386,8 +1386,8 @@ export const ZodMiniEnum: core.$constructor<ZodMiniEnum> = /*@__PURE__*/ core.$c
     core.$ZodEnum.init(inst, def);
     ZodMiniType.init(inst, def);
 
-    // reuse the parsed value set so a numeric TS enum's reverse-mapping keys stay out
-    inst.options = [...inst._zod.values] as util.EnumValue[];
+    // reuse the parsed values so a numeric TS enum's reverse-mapping keys stay out
+    inst.options = [...inst._zod.enumValues] as util.EnumValue[];
   }
 );
 
@@ -2049,3 +2049,4 @@ export function _function(params?: {
 }
 
 export { _function as function };
+
