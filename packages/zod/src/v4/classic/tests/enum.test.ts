@@ -98,6 +98,25 @@ test("get options", () => {
   expect(z.enum(Fish).safeParse("Tuna").success).toEqual(false);
 });
 
+test("options keep duplicate values", () => {
+  enum Color {
+    Red = "red",
+    Rouge = "red",
+    Blue = "blue",
+  }
+
+  const color = z.enum(Color);
+  expect(color.options).toEqual(["red", "red", "blue"]);
+  expect(color.options).toEqual(Object.values(color.enum));
+  expect(color.parse("red")).toEqual("red");
+});
+
+test("options keep negative zero", () => {
+  const zero = z.enum({ NegativeZero: -0 });
+  expect(Object.is(zero.options[0], -0)).toEqual(true);
+  expect(Object.is(zero.parse(-0), -0)).toEqual(true);
+});
+
 test("readonly enum", () => {
   const HTTP_SUCCESS = ["200", "201"] as const;
   const arg = z.enum(HTTP_SUCCESS);
@@ -303,3 +322,4 @@ test("enum with diagonal keys", () => {
 
   expect(schema_02.safeParse("A")).toMatchObject({ success: true });
 });
+
